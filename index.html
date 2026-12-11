@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>就是醬</title>
-<meta name="claude:search" content="短影音製作工作室「就是醬」的作品集網站，深色電影感。首頁左邊是大字「就是醬」，右邊三支直式影片錯落播放，接著是逐字亮起的自我介紹，再依服務分區放作品：短影音剪輯、電商與拍攝、橫向滑動的 AI 短片、Threads 海巡，點作品可播放完整影片，最後是合作流程和詢價表單。">
-<meta name="description" content="就是醬 短影音製作工作室：短影音剪輯、商業短影音、電商量產拍攝、AI 影片生成、Threads 社群海巡。">
+<meta name="claude:search" content="短影音製作工作室「就是醬」的作品集網站，深色電影感。首頁左邊是大字「就是醬」，右邊三支直式影片錯落播放，接著是逐字亮起的自我介紹，再依服務分區放作品：短影音剪輯、拍攝一條龍、月方案、橫向滑動的 AI 短片、Threads 海巡、加價項目，點作品可播放完整影片，最後是合作流程和詢價表單。">
+<meta name="description" content="就是醬 短影音製作工作室：短影音剪輯、商業短影音、拍攝＋剪輯一條龍、月方案、AI 影片生成、Threads 社群海巡。">
 <meta property="og:title" content="就是醬 短影音製作工作室">
 <meta property="og:description" content="把最好看的三秒放在最前面。剪輯、拍攝、AI 生成，從素材到成片一次完成。">
 <meta property="og:image" content="media/shiba.jpg">
@@ -252,10 +252,10 @@ footer{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;paddin
 </section>
 
 <section id="work">
-  <div class="pad head intro"><h2>服務與作品</h2><p>依服務分類，每一區放對應的作品。以下為起價，實際報價依支數、秒數與交期調整，長期合作另有月方案。</p></div>
+  <div class="pad head intro"><h2>服務與作品</h2><p>依服務分類，每一區放對應的作品。以下為起價，每支以 60 秒內計，實際報價依支數與交期調整；長期合作可選月方案，加價項目列在最下方。</p></div>
 
   <article class="sv pad" id="s-com">
-    <header class="svh"><h3>商業短影音</h3><p>品牌產品、代言見證、建案宣傳。依品牌調性設計字卡與節奏，讓廣告看起來不像廣告。</p><b>$3,000 <small>起／支</small></b></header>
+    <header class="svh"><h3>商業短影音</h3><p>品牌產品、代言見證、建案宣傳。依品牌調性設計字卡與節奏，讓廣告看起來不像廣告。</p><b>$3,000 <small>起／支・60 秒內</small></b></header>
     <p class="sub"><span class="on-fine">滑過可預覽，點開看完整影片；打開右上角「聲音」可直接聽。</span><span class="on-touch">點畫面看完整影片（有聲）。</span></p>
     <div class="track bleed" id="g-biz" tabindex="0" aria-label="商業短影音作品，可左右捲動"></div>
     <div class="rail-nav"><button class="arw" type="button" data-dir="-1" aria-label="上一組">←</button><button class="arw" type="button" data-dir="1" aria-label="下一組">→</button><span class="hint">滑鼠停在作品上滾動、觸控板左右滑，或按住拖曳</span></div>
@@ -265,21 +265,27 @@ footer{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;paddin
   </article>
 
   <article class="sv pad" id="s-edit">
-    <header class="svh"><h3>短影音剪輯</h3><p>你提供素材，我負責抓節奏、上字幕、配樂與音效，可升級綜藝字卡與花字。</p><b>$1,500 <small>起／支</small></b></header>
-    <p class="sub">媒體剪輯實績：於媒體任職期間剪輯，畫面來自原作者，剪輯、標題與字卡由我們製作。點畫面看原貼文。</p>
+    <header class="svh"><h3>短影音剪輯</h3><p>你提供素材，我負責抓節奏、上字幕、配樂與音效，可升級綜藝字卡與花字。</p><b>$1,500 <small>起／支・60 秒內</small></b></header>
+    <p class="sub">32 則參與剪輯作品破百萬觀看，單支最高 671 萬。媒體剪輯實績：於媒體任職期間剪輯，畫面來自原作者，剪輯、標題與字卡由我們製作。點畫面看原貼文。</p>
     <div class="track bleed" id="g-viral" tabindex="0" aria-label="媒體剪輯實績，可左右捲動"></div>
     <div class="rail-nav"><button class="arw" type="button" data-dir="-1" aria-label="上一組">←</button><button class="arw" type="button" data-dir="1" aria-label="下一組">→</button><span class="hint">滑鼠停在作品上滾動、觸控板左右滑，或按住拖曳</span></div>
     <div class="rows" id="rows"></div>
   </article>
 
   <article class="sv pad" id="s-biz">
-    <header class="svh"><h3>電商量產與拍攝</h3><p>從企劃、拍攝到剪輯一次包辦。同一批素材剪成多支不同開頭的版本，方便投流測試。</p><b>$500 <small>起／支，10 支起</small></b></header>
-    <ul class="deliv"><li><b>電商量產</b>產品口播、開箱、使用情境，批量交付</li><li><b>個人 IP</b>規劃固定系列，幫你穩定產出</li><li><b>拍攝＋剪輯一條龍</b>企劃、拍攝到成片，$4,000 起／支</li><li><b>交付</b>直式 MP4，可加封面與不同尺寸</li></ul>
+    <header class="svh"><h3>拍攝＋剪輯一條龍</h3><p>產品開箱、使用情境、品牌形象。從企劃、拍攝到剪輯一次包辦，你不用準備任何素材。</p><b>$5,000 <small>起／支・60 秒內</small></b></header>
+    <ul class="deliv"><li><b>企劃</b>依用途規劃腳本與分鏡</li><li><b>拍攝</b>含半天內拍攝，外縣市交通另計</li><li><b>剪輯</b>節奏、字卡、配樂與音效</li><li><b>交付</b>直式 MP4，可加封面與不同尺寸</li></ul>
+  </article>
+
+  <article class="sv pad" id="s-plan">
+    <header class="svh"><h3>月方案</h3><p>固定每月出片，適合經營品牌帳號或個人 IP。你提供素材，我們每月穩定交片，比單支計價更划算。</p><b>$5,000 <small>起／月</small></b></header>
+    <ul class="deliv"><li><b>輕量｜每月 4 支</b>$5,000／月，平均每支 $1,250</li><li><b>標準｜每月 8 支</b>$9,600／月，平均每支 $1,200</li><li><b>進階｜每月 12 支</b>$13,200／月，平均每支 $1,100</li><li><b>加購拍攝</b>每次半天 +$3,000，素材用於當月影片</li></ul>
+    <p class="sub" style="margin-top:28px">每支 60 秒內、含 2 次修改；3 個月起簽，月費每月月初支付；當月支數當月使用，不累積到下個月。</p>
   </article>
 
   <section class="reel" id="s-ai">
     <div class="pin">
-      <div class="pad"><header class="svh"><h3>AI 影片生成</h3><p>從角色、分鏡到配音，用 AI 做出有電影感的短片，也能補上實拍拍不到的畫面。</p><b>$3,000 <small>起</small></b></header></div>
+      <div class="pad"><header class="svh"><h3>AI 影片生成</h3><p>從角色、分鏡到配音，用 AI 做出有電影感的短片，也能補上實拍拍不到的畫面。</p><b>$3,000 <small>起／支，依秒數與鏡頭數報價</small></b></header></div>
       <div class="track" id="track" tabindex="0" aria-label="AI 作品，可左右捲動"></div>
       <div class="pad"><div class="rail-nav"><button class="arw" type="button" data-dir="-1" aria-label="上一組">←</button><button class="arw" type="button" data-dir="1" aria-label="下一組">→</button><span class="hint">滑鼠停在作品上滾動、觸控板左右滑，或按住拖曳</span></div></div>
     </div>
@@ -288,6 +294,11 @@ footer{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;paddin
   <article class="sv pad" id="s-threads">
     <header class="svh"><h3>Threads 社群海巡</h3><p>幫品牌在熱門討論裡自然出現，你只要確認內容。</p><b>$5,000 <small>起／月</small></b></header>
     <ul class="deliv"><li><b>每日串文</b>依品牌語氣撰寫一則串文</li><li><b>精選留言</b>每天挑出熱門討論，寫好留言草稿</li><li><b>確認後發布</b>你確認後自行發布，或加購代發</li><li><b>每週報告</b>整理互動成效與下週話題建議</li></ul>
+  </article>
+
+  <article class="sv pad" id="s-extra">
+    <header class="svh"><h3>加價項目</h3><p>事先寫清楚，報價時不會有意外。以下適用於所有剪輯與拍攝服務。</p><b></b></header>
+    <ul class="deliv"><li><b>超過 60 秒</b>每多 30 秒，加收該支價格的 25%</li><li><b>急件</b>3 天內交片，加收 30%</li><li><b>綜藝字卡／花字</b>每支 +$500</li><li><b>額外修改</b>超過 2 次，每次 $400</li><li><b>多個開頭版本</b>投放測試用，每版 $400</li></ul>
   </article>
 </section>
 
@@ -305,8 +316,9 @@ footer{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;paddin
   <div class="head"><h2>常見問題</h2><p>沒看到你的問題，直接寫信問我們。</p></div>
   <div class="qa">
     <details><summary>素材要怎麼給？</summary><p>用 Google 雲端或其他雲端硬碟分享連結即可，手機直接拍的直式影片也可以剪。開工前會先確認素材夠不夠用。</p></details>
-    <details><summary>多久可以交片？</summary><p>一般剪輯約 5～7 個工作天交初剪，確認後 2～3 天交成片。急件可以討論，會另外加價。</p></details>
-    <details><summary>可以修改幾次？</summary><p>每支含 2 次修改，例如調整字幕、換音樂、修剪片段。要重新改結構或換腳本，會另外報價。</p></details>
+    <details><summary>多久可以交片？</summary><p>一般剪輯約 5～7 個工作天交初剪，確認後 2～3 天交成片。需要 3 天內交片算急件，加收 30%。</p></details>
+    <details><summary>可以修改幾次？</summary><p>每支含 2 次修改，例如調整字幕、換音樂、修剪片段。超過 2 次每次 $400；要重新改結構或換腳本，會另外報價。</p></details>
+    <details><summary>月方案怎麼算？</summary><p>依每月支數選方案，3 個月起簽，月費每月月初支付。當月支數當月使用，不累積到下個月。需要拍攝可每次加購半天拍攝。</p></details>
     <details><summary>影片可以拿去下廣告嗎？</summary><p>可以。交片後可用於你的社群與廣告投放，報價時說明用途，我們會依投放需求準備不同開頭版本。</p></details>
     <details><summary>怎麼付款？有發票嗎？</summary><p>確認報價後先付 50% 訂金開工，交片後付尾款，以銀行轉帳為主。目前不開立發票，公司客戶可以開立勞務報酬單。</p></details>
     <details><summary>可以只剪不拍嗎？</summary><p>可以。你提供素材，我們負責剪輯；需要拍攝時，再加上拍攝費用。</p></details>
@@ -325,7 +337,7 @@ footer{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;paddin
       <form id="f" novalidate>
         <label>稱呼<input id="q-name" autocomplete="name" maxlength="40"></label>
         <label>你的 Email<input id="q-mail" type="email" autocomplete="email" maxlength="100"></label>
-        <label>服務類型<select id="q-type"><option>短影音剪輯</option><option>商業短影音</option><option>電商量產短片</option><option>拍攝＋剪輯一條龍</option><option>AI 影片生成</option><option>Threads 社群海巡</option><option>還不確定</option></select></label>
+        <label>服務類型<select id="q-type"><option>短影音剪輯</option><option>商業短影音</option><option>月方案</option><option>拍攝＋剪輯一條龍</option><option>AI 影片生成</option><option>Threads 社群海巡</option><option>還不確定</option></select></label>
         <label>預算區間<select id="q-budget"><option>$5,000 以下</option><option>$5,000～$15,000</option><option>$15,000～$30,000</option><option>$30,000 以上</option><option>還不確定</option></select></label>
         <label class="full">需求說明<textarea id="q-msg" maxlength="1500" placeholder="商品或主題、支數、交期、參考影片連結（1,500 字內）"></textarea></label>
         <p class="err" id="err" role="alert"></p>
