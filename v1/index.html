@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>就是醬 短影音剪輯</title>
+<meta name="claude:search" content="短影音剪輯與製作的接案個人網站。首頁以一排直式手機畫面和剪輯時間軸呈現百萬觀看作品，下方有服務與起價、觀看數長條、原片與精華版長度對比、合作流程、關於我和詢價表單。白底黑字搭配字幕黃，像一份剪輯師的作品簡介。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+/* VOICE  occasion, but kept professional: a clean studio page for a short-video editor
+   IDEA   an editing timeline: 9:16 frames with burned-in subtitles over a clip track and a playhead
+   PICTURE six vertical reel frames (top views) above a timeline track with a moving playhead
+   COLOUR white ground, black ink, subtitle yellow #ffe94a as the one accent, clip hues only inside the picture
+   TYPE   Noto Sans TC 900 for display and subtitle lettering, 400/500 for text
+   LAYOUT laptop: name + intro left, figures right, reel strip full width below; phone: stack, strip scrolls sideways */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#121212);--ink:light-dark(#141414,#f2f2f2);--mute:light-dark(#5c5c5c,#a8a8a8);--line:light-dark(#e3e3e3,#2c2c2c);--panel:light-dark(#f5f5f3,#1b1b1b);--sub:#ffe94a;--subink:#141414}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.7 "Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;overflow-x:clip}
+a{color:inherit}
+.wrap{max-width:1240px;margin:0 auto}
+.band{padding-block:clamp(40px,6vw,88px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+nav{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line);padding:10px max(5vw,16px)}
+nav .wrap{display:flex;align-items:center;gap:20px;flex-wrap:wrap}
+.logo{font-weight:900;font-size:20px;text-decoration:none;letter-spacing:.02em}
+.logo span{background:var(--sub);color:var(--subink);padding:0 6px;margin-left:2px}
+nav ul{display:flex;gap:18px;list-style:none;margin:0 0 0 auto;padding:0;flex-wrap:wrap}
+nav ul a{text-decoration:none;font-size:15px;color:var(--mute)}
+nav ul a:hover{color:var(--ink)}
+.btn{display:inline-flex;align-items:center;min-height:44px;padding:0 20px;border-radius:999px;font:700 16px/1 inherit;text-decoration:none;border:2px solid var(--ink);background:var(--ink);color:var(--bg);cursor:pointer}
+.btn.ghost{background:transparent;color:var(--ink)}
+.btn:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid #2f6bff;outline-offset:2px}
+h1,h2,h3{line-height:1.1;letter-spacing:-.01em;margin:0;text-wrap:balance}
+h1{font-weight:900;font-size:clamp(64px,11vw,140px);line-height:1}
+h2{font-weight:900;font-size:clamp(30px,4vw,44px)}
+h3{font-weight:700;font-size:20px}
+.hero{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:32px 48px;align-items:end}
+.lead{font-size:clamp(18px,1.8vw,21px);max-width:30em;margin:18px 0 24px}
+.cta{display:flex;gap:12px;flex-wrap:wrap}
+.figs{display:grid;gap:0;border-top:2px solid var(--ink)}
+.figs div{display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding:12px 0;border-bottom:1px solid var(--line)}
+.figs b{font-size:clamp(28px,3.4vw,40px);font-weight:900;white-space:nowrap}
+.figs span{color:var(--mute)}
+.reel{margin-top:40px}
+.strip{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:12px}
+.frame{position:relative;aspect-ratio:9/16;border-radius:14px;overflow:hidden;text-decoration:none;color:#fff;display:flex;flex-direction:column;justify-content:space-between;padding:12px}
+.frame:hover .views{transform:scale(1.04)}
+.frame .tag{font-size:13px;opacity:.85}
+.views{font-weight:900;font-size:clamp(26px,3vw,40px);line-height:1;text-align:center;-webkit-text-stroke:6px #141414;paint-order:stroke fill;transition:transform .2s}
+.views small{display:block;font-size:14px;-webkit-text-stroke:0;font-weight:700;margin-top:6px;opacity:.9}
+.cap{align-self:center;text-align:center;background:var(--sub);color:var(--subink);font-weight:900;font-size:clamp(13px,1.2vw,15px);line-height:1.3;padding:4px 8px;border-radius:4px}
+.track{position:relative;margin-top:14px;height:64px}
+.ruler{height:18px;background:repeating-linear-gradient(90deg,var(--mute) 0 1px,transparent 1px 20px) bottom/100% 8px no-repeat,repeating-linear-gradient(90deg,var(--mute) 0 1px,transparent 1px 100px) bottom/100% 14px no-repeat;opacity:.6}
+.clips{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:12px;margin-top:6px}
+.clips i{height:34px;border-radius:6px;display:block}
+.head{position:absolute;top:0;bottom:-4px;left:0;width:2px;background:#e5243b;animation:play 12s linear infinite}
+.head::before{content:"";position:absolute;top:-2px;left:-6px;border:7px solid transparent;border-top:9px solid #e5243b}
+@keyframes play{from{left:0}to{left:100%}}
+@media(prefers-reduced-motion:reduce){.head{animation:none;left:16%}html{scroll-behavior:auto}}
+.sechead{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:16px 48px;align-items:end;margin-bottom:32px}
+.sechead p{margin:0;color:var(--mute);max-width:36em}
+.rate{border-top:2px solid var(--ink)}
+.row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.6fr) auto;gap:8px 32px;padding:22px 0;border-bottom:1px solid var(--line);align-items:baseline}
+.row p{margin:0;color:var(--mute)}
+.price{font-weight:900;font-size:24px;white-space:nowrap;text-align:right}
+.price small{font-size:14px;font-weight:500;color:var(--mute)}
+.note{margin:16px 0 0;color:var(--mute);font-size:15px}
+.alt{background:var(--panel)}
+.bars{display:grid;gap:6px}
+.bar{display:grid;grid-template-columns:minmax(0,15em) minmax(0,1fr) 4.5em;gap:12px;align-items:center;text-decoration:none;padding:4px 0}
+.bar .t{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:15px}
+.bar .b{height:22px;background:var(--ink);border-radius:0 4px 4px 0}
+.bar:first-child .b{background:var(--sub);box-shadow:inset 0 0 0 2px var(--subink)}
+.bar .v{font-weight:700;text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+.bar:hover .t{text-decoration:underline}
+.cmp{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:40px 48px;margin-top:56px}
+.case h3{margin-bottom:6px}
+.case p{margin:0 0 14px;color:var(--mute);font-size:15px}
+.ln{display:grid;grid-template-columns:4em minmax(0,1fr);gap:10px;align-items:center;margin-top:6px;font-size:14px}
+.ln i{display:block;height:16px;border-radius:3px;background:var(--line)}
+.ln.cut i{background:var(--sub);box-shadow:inset 0 0 0 2px var(--subink)}
+.ln b{white-space:nowrap;font-variant-numeric:tabular-nums}
+.links{display:flex;gap:16px;flex-wrap:wrap;margin-top:10px;font-size:14px}
+.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;border-top:2px solid var(--ink);counter-reset:s;list-style:none;margin:0;padding:0}
+.steps li{padding:20px 24px 24px 0;border-bottom:1px solid var(--line);counter-increment:s}
+.steps li::before{content:counter(s);display:inline-grid;place-items:center;width:32px;height:32px;border-radius:50%;background:var(--sub);color:var(--subink);font-weight:900;margin-bottom:10px}
+.steps p{margin:6px 0 0;color:var(--mute);font-size:15px}
+.about{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:32px 48px}
+.about p{margin:0 0 14px;max-width:38em}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px;padding:0;list-style:none}
+.chips li{border:1.5px solid var(--ink);border-radius:999px;padding:4px 14px;font-size:15px}
+.contact{background:#141414;color:#f2f2f2}
+.contact .sechead p{color:#bdbdbd}
+form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 24px}
+label{display:grid;gap:6px;font-weight:500;font-size:15px}
+.full{grid-column:1/-1}
+input,select,textarea{font:16px/1.4 inherit;color:#141414;background:#fff;border:1.5px solid #fff;border-radius:8px;padding:11px 12px;min-height:44px;width:100%}
+textarea{min-height:110px;resize:vertical}
+.contact .btn{background:var(--sub);color:var(--subink);border-color:var(--sub)}
+.contact .btn.ghost{background:transparent;color:#f2f2f2;border-color:#f2f2f2}
+#out{display:none;margin-top:28px;background:#1f1f1f;border:1px solid #333;border-radius:12px;padding:20px}
+#out.on{display:block}
+#out pre{white-space:pre-wrap;font:15px/1.7 inherit;margin:0 0 16px}
+.err{color:#ff8a8a;font-size:15px;grid-column:1/-1;margin:0;min-height:1em}
+footer{padding:28px max(5vw,16px);border-top:1px solid #2c2c2c;background:#141414;color:#9a9a9a;font-size:14px}
+@media(max-width:900px){.hero,.sechead,.about{grid-template-columns:minmax(0,1fr)}.cmp{grid-template-columns:minmax(0,1fr)}.steps{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:720px){.strip,.clips{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:6px}.strip .frame{flex:0 0 42%;scroll-snap-align:start}.clips i{flex:0 0 42%}.track{display:none}.row{grid-template-columns:minmax(0,1fr) auto}.row p{grid-column:1/-1;grid-row:2}.bar{grid-template-columns:minmax(0,1fr) 4.5em}.bar .b{grid-column:1/-1;grid-row:2;height:14px}.bar .v{grid-row:1;grid-column:2}nav ul{gap:12px;margin-left:0;width:100%}}
+@media(max-width:600px){form{grid-template-columns:minmax(0,1fr)}.steps{grid-template-columns:minmax(0,1fr)}}
+</style>
+</head>
+<body>
+<nav><div class="wrap">
+  <a class="logo" href="#top">就是<span>醬</span></a>
+  <ul>
+    <li><a href="#services">服務</a></li>
+    <li><a href="#work">作品</a></li>
+    <li><a href="#process">流程</a></li>
+    <li><a href="#about">關於</a></li>
+    <li><a href="#contact">詢價</a></li>
+  </ul>
+</div></nav>
+
+<header class="band" id="top"><div class="wrap">
+  <div class="hero">
+    <div>
+      <h1>就是醬</h1>
+      <p class="lead">短影音剪輯與製作。從素材裡找出最有梗的幾秒放在開頭，讓人停下來，看到最後。</p>
+      <div class="cta"><a class="btn" href="#contact">詢問報價</a><a class="btn ghost" href="#work">看作品</a></div>
+    </div>
+    <div class="figs">
+      <div><b>32 則</b><span>百萬觀看作品</span></div>
+      <div><b>7,700 萬+</b><span>累計觀看次數</span></div>
+      <div><b>671 萬</b><span>單支最高觀看</span></div>
+    </div>
+  </div>
+  <div class="reel">
+    <div class="strip" id="strip"></div>
+    <div class="track" aria-hidden="true"><div class="ruler"></div><div class="clips" id="clips"></div><div class="head"></div></div>
+  </div>
+</div></header>
+
+<section class="band" id="services"><div class="wrap">
+  <div class="sechead"><h2>服務項目</h2><p>以下為起價，實際報價依支數、秒數與交期調整。先聊需求，再給你一份完整報價。</p></div>
+  <div class="rate">
+    <div class="row"><h3>短影音剪輯</h3><p>你提供素材，我負責去停頓、抓節奏、上字幕、配樂與音效。可升級綜藝字卡與花字包裝。</p><div class="price">$1,500 <small>起／支</small></div></div>
+    <div class="row"><h3>電商量產短片</h3><p>同一批素材剪出多支不同開頭與節奏的版本，適合投流測試與多帳號經營。10 支起接。</p><div class="price">$500 <small>起／支</small></div></div>
+    <div class="row"><h3>拍攝＋剪輯一條龍</h3><p>口播、店家探訪、產品宣傳。從企劃腳本、到場拍攝到剪輯交片一次完成。</p><div class="price">$4,000 <small>起／支</small></div></div>
+    <div class="row"><h3>AI 影片生成</h3><p>AI 情境短片、角色配音、語音克隆、MV 換角，也能補上實拍拍不到的畫面。</p><div class="price">$3,000 <small>起</small></div></div>
+    <div class="row"><h3>Threads 社群海巡</h3><p>每天整理熱門話題、撰寫串文與精選留言草稿，讓品牌自然出現在討論裡。</p><div class="price">$5,000 <small>起／月</small></div></div>
+  </div>
+  <p class="note">長期合作有月方案，詢價時可以一併提出。</p>
+</div></section>
+
+<section class="band alt" id="work"><div class="wrap">
+  <div class="sechead"><h2>作品</h2><p>參與剪輯的短影音，點標題可以看原貼文與觀看數。</p></div>
+  <div class="bars" id="bars"></div>
+  <div class="cmp" id="cmp"></div>
+</div></section>
+
+<section class="band" id="process"><div class="wrap">
+  <div class="sechead"><h2>合作流程</h2><p>一般剪輯案約 5～7 個工作天交初剪，急件可另外討論。</p></div>
+  <ol class="steps">
+    <li><h3>填寫需求</h3><p>告訴我影片類型、支數、預算與參考影片。</p></li>
+    <li><h3>確認報價</h3><p>依需求給完整報價與時程，雙方確認後開始。</p></li>
+    <li><h3>支付訂金</h3><p>訂金 50%，素材到齊後開剪。</p></li>
+    <li><h3>交付初剪</h3><p>先交第一版，確認節奏與風格。</p></li>
+    <li><h3>修改調整</h3><p>每支含 2 次修改，請一次彙整修改意見。</p></li>
+    <li><h3>交片結案</h3><p>交付 MP4 成片，收到尾款後結案。</p></li>
+  </ol>
+</div></section>
+
+<section class="band alt" id="about"><div class="wrap about">
+  <div><h2>關於我</h2></div>
+  <div>
+    <p>我是 Vincent，影音剪輯三年，熟悉 Premiere Pro 與剪映。擅長判斷題材重點，把最有張力的畫面排到開頭，再用字卡、音效和節奏讓人看完。</p>
+    <p>我把 AI 語音、角色配音與 AI 動畫用在製作流程裡，同樣的預算可以做出更多內容。目前也在經營自己的自媒體，持續測試什麼樣的開頭和節奏留得住人。</p>
+    <ul class="chips"><li>Premiere Pro</li><li>剪映</li><li>綜藝字卡與花字</li><li>AI 配音與語音克隆</li><li>AI 動畫生成</li><li>Threads 經營</li></ul>
+  </div>
+</div></section>
+
+<section class="band contact" id="contact"><div class="wrap">
+  <div class="sechead"><h2>詢問報價</h2><p>填好後按「整理詢價內容」，複製文字寄到我的 Email，我會在 1～2 個工作天內回覆。</p></div>
+  <form id="f" novalidate>
+    <label>稱呼<input id="q-name" autocomplete="name"></label>
+    <label>你的 Email<input id="q-mail" type="email" autocomplete="email"></label>
+    <label>服務類型<select id="q-type"><option>短影音剪輯</option><option>電商量產短片</option><option>拍攝＋剪輯一條龍</option><option>AI 影片生成</option><option>Threads 社群海巡</option><option>還不確定</option></select></label>
+    <label>預計支數<input id="q-qty" inputmode="numeric" placeholder="例如 5"></label>
+    <label>預算區間<select id="q-budget"><option>$5,000 以下</option><option>$5,000～$15,000</option><option>$15,000～$30,000</option><option>$30,000 以上</option><option>還不確定</option></select></label>
+    <label>希望交期<input id="q-date" type="date"></label>
+    <label class="full">參考影片連結<input id="q-ref" placeholder="喜歡的風格或同類型影片"></label>
+    <label class="full">需求說明<textarea id="q-msg" placeholder="商品或主題、影片用途、想要的感覺"></textarea></label>
+    <p class="err" id="err" role="alert"></p>
+    <div class="full cta"><button class="btn" type="submit">整理詢價內容</button></div>
+  </form>
+  <div id="out" aria-live="polite">
+    <pre id="msg"></pre>
+    <div class="cta"><button class="btn" type="button" id="copy">複製內容</button><a class="btn ghost" id="mail" href="#">開啟 Email</a></div>
+    <p class="note" id="mailtxt" style="color:#bdbdbd"></p>
+  </div>
+</div></section>
+
+<footer><div class="wrap">就是醬 短影音剪輯與製作</div></footer>
+
+<script>
+{
+const EMAIL = '';
+const top = [
+  ['有色犬無誤', '黃金獵犬咬裙子還被抓包', 671, 'https://www.facebook.com/share/r/1EPNYUJk9m/', '#c98a2b'],
+  ['我獨自結婚', '新郎送醫她自己結婚超堅強', 593, 'https://www.facebook.com/share/r/17CrPE4ra8/', '#8a5a7a'],
+  ['跳舞太忘我', '原民弟雨中熱舞伸舌超搶鏡', 522, 'https://www.facebook.com/share/r/14RfgXkw3Nf/', '#3d6e8f'],
+  ['爸太皮惹', '一收傘孩子被潑濕暴哭', 498, 'https://www.facebook.com/share/r/1CWQhSJdDi/', '#2f8a8a'],
+  ['防空警報響起', '老闆丟下地瓜趴地抱頭', 491, 'https://www.facebook.com/share/r/1C73hQHJrW/', '#9a4b32'],
+  ['抹布會動？', '黑貴賓趴桌阿北嚇爛', 458, 'https://www.facebook.com/share/r/1CefqqJZ2z/', '#4a4f63'],
+  ['有點毛毛的', '4歲童預言櫃台玻璃爆裂', 329, 'https://www.facebook.com/share/r/16xfqkHvui/'],
+  ['毛孩被彈飛', '跳船失誤牠旋轉上天', 327, 'https://www.facebook.com/share/r/16VNYB89pc/'],
+  ['有點尷尬', '下車理論忘拉手煞往前嚕', 260, 'https://www.facebook.com/share/r/1BUYuZnnYh/'],
+  ['一臉熟門熟路', '萌娃第一次上學自己衝進去', 199, 'https://www.facebook.com/share/r/1Ft385sHUD/'],
+  ['偶好想尼', '萌娃放學見媽崩潰大哭', 197, 'https://www.facebook.com/share/r/1AmTEDKLY6/'],
+  ['氣到開罵', '寶寶被關電視怒瞪老爸', 181, 'https://www.facebook.com/share/r/1H2XpX8uF5/']
+];
+const cases = [
+  {t:'休學重考上台大的圓夢故事', d:'兩支長片濃縮成一支，片段篩選、字幕旁白、標題、音效與音樂', from:[['原片一',621],['原片二',329]], to:167, url:'https://www.facebook.com/share/v/1ESafcxkEk/', src:[['原片一','https://youtu.be/vsUvCA9pmT0'],['原片二','https://youtu.be/ZPJwj1aG-AM']]},
+  {t:'基隆河潛水淘金', d:'開頭 45 秒精華整理，長片剪接成三分之一長度', from:[['原片',1610]], to:481, url:'https://www.facebook.com/share/v/1BLU7dXQa9/', src:[['原片','https://youtu.be/kqxlcTUQGgk']]},
+  {t:'流浪老犬重獲新生', d:'重新排列敘事順序，保留情緒高點', from:[['原片',714]], to:335, url:'https://www.facebook.com/share/v/16wRbT4Knk/', src:[['原片','https://youtu.be/gcv14seT7dc']]},
+  {t:'韓國妹台大畢業致詞', d:'原片只有畫面，字幕、音效、綜藝字卡、音樂全部自行製作', from:[], to:314, url:'https://www.facebook.com/share/v/17GZi7EDnN/', src:[]}
+];
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const mmss = s => Math.floor(s/60) + ':' + String(s%60).padStart(2,'0');
+
+document.getElementById('strip').innerHTML = top.slice(0,6).map(r =>
+  `<a class="frame" href="${r[3]}" target="_blank" rel="noopener" style="background:linear-gradient(170deg,${r[4]},#141414 85%)" aria-label="${esc(r[1])}，觀看 ${r[2]} 萬">
+    <span class="tag">Reels</span>
+    <span class="views">${r[2]}萬<small>次觀看</small></span>
+    <span class="cap">${esc(r[0])}</span></a>`).join('');
+document.getElementById('clips').innerHTML = top.slice(0,6).map(r => `<i style="background:${r[4]}"></i>`).join('');
+
+const max = top[0][2];
+document.getElementById('bars').innerHTML = top.map(r =>
+  `<a class="bar" href="${r[3]}" target="_blank" rel="noopener"><span class="t">${esc(r[0])}｜${esc(r[1])}</span><span class="b" style="width:${(r[2]/max*100).toFixed(1)}%"></span><span class="v">${r[2]} 萬</span></a>`).join('');
+
+const longest = Math.max(...cases.flatMap(c => c.from.map(f => f[1])));
+document.getElementById('cmp').innerHTML = cases.map(c => {
+  const lines = c.from.map(f => `<div class="ln"><span>${esc(f[0])}</span><span style="display:flex;gap:8px;align-items:center"><i style="width:${(f[1]/longest*100).toFixed(1)}%"></i><b>${mmss(f[1])}</b></span></div>`).join('');
+  const cut = `<div class="ln cut"><span>成片</span><span style="display:flex;gap:8px;align-items:center"><i style="width:${(c.to/longest*100).toFixed(1)}%"></i><b>${mmss(c.to)}</b></span></div>`;
+  const links = [`<a href="${c.url}" target="_blank" rel="noopener">看成片</a>`].concat(c.src.map(s => `<a href="${s[1]}" target="_blank" rel="noopener">${esc(s[0])}</a>`)).join('');
+  return `<div class="case"><h3>${esc(c.t)}</h3><p>${esc(c.d)}</p>${lines}${cut}<div class="links">${links}</div></div>`;
+}).join('');
+
+const f = document.getElementById('f'), out = document.getElementById('out'), err = document.getElementById('err');
+const v = id => document.getElementById(id).value.trim();
+f.addEventListener('submit', e => {
+  e.preventDefault();
+  if (!v('q-name') || !v('q-mail')) { err.textContent = '請填寫稱呼和 Email，我才能回覆你。'; return; }
+  err.textContent = '';
+  const text = `您好，我想詢問短影音製作報價。\n\n稱呼：${v('q-name')}\n聯絡 Email：${v('q-mail')}\n服務類型：${v('q-type')}\n預計支數：${v('q-qty') || '未定'}\n預算區間：${v('q-budget')}\n希望交期：${v('q-date') || '未定'}\n參考影片：${v('q-ref') || '無'}\n需求說明：${v('q-msg') || '無'}`;
+  document.getElementById('msg').textContent = text;
+  const mail = document.getElementById('mail'), mt = document.getElementById('mailtxt');
+  if (EMAIL) {
+    mail.style.display = '';
+    mail.href = `mailto:${EMAIL}?subject=${encodeURIComponent('短影音報價詢問｜' + v('q-name'))}&body=${encodeURIComponent(text)}`;
+    mt.textContent = `如果沒有自動開啟，請把內容寄到 ${EMAIL}`;
+  } else { mail.style.display = 'none'; mt.textContent = ''; }
+  out.classList.add('on');
+  out.scrollIntoView({block:'nearest'});
+});
+document.getElementById('copy').addEventListener('click', async e => {
+  try { await navigator.clipboard.writeText(document.getElementById('msg').textContent); e.target.textContent = '已複製'; }
+  catch { e.target.textContent = '無法複製，請手動選取文字'; }
+  setTimeout(() => e.target.textContent = '複製內容', 2000);
+});
+}
+</script>
+</body>
+</html>

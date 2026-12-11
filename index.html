@@ -1,0 +1,490 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>就是醬 短影音剪輯 v2</title>
+<meta name="claude:search" content="短影音製作工作室「就是醬」的作品集網站，深色電影感。首頁左邊是大字「就是醬」，右邊三支直式影片錯落播放，接著是逐字亮起的自我介紹，再依服務分區放作品：短影音剪輯、電商與拍攝、橫向滑動的 AI 短片、Threads 海巡，點作品可播放完整影片，最後是合作流程和詢價表單。">
+<meta name="description" content="就是醬 短影音製作工作室：短影音剪輯、商業短影音、電商量產拍攝、AI 影片生成、Threads 社群海巡。">
+<meta property="og:title" content="就是醬 短影音製作工作室">
+<meta property="og:description" content="把最好看的三秒放在最前面。剪輯、拍攝、AI 生成，從素材到成片一次完成。">
+<meta property="og:image" content="media/shiba.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@400;900&family=Noto+Sans+TC:wght@400;500;700&family=Inter+Tight:wght@400;500&display=swap" rel="stylesheet">
+<style>
+/* VOICE  occasion, hushed and cinematic: a screening room, not a sales page
+   IDEA   a studio title card: the name set large at left, three vertical reels playing beside it
+   PICTURE the user's own AI-generated footage: montage in the title card, a horizontal reel, hover previews
+   COLOUR warm black ground, bone ink, one subtitle-yellow accent on the call to action only; colour comes from the footage
+   TYPE   Noto Serif TC 900 for the name and big statements, Noto Sans TC for text, Inter Tight for Latin numerals
+   LAYOUT pinned title that scales into full-bleed video; then full-width bands; phone keeps the same order, rail scrolls natively */
+:root{color-scheme:dark;--bg:#0d0b09;--ink:#eee7dc;--mute:#8d857a;--line:rgba(238,231,220,.14);--acc:#ffd84a;--ease:cubic-bezier(.22,1,.36,1);--serif:"Noto Serif TC",serif;--sans:"Noto Sans TC",sans-serif;--lat:"Inter Tight","Noto Sans TC",sans-serif}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;background:var(--bg);color:var(--ink)}
+body{font:16px/1.75 var(--sans);overflow-x:clip;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+::selection{background:var(--acc);color:#111}
+.pad{padding-left:max(5vw,20px);padding-right:max(5vw,20px)}
+nav{position:fixed;top:0;left:0;right:0;z-index:40;display:flex;align-items:center;gap:32px;padding-top:22px;padding-bottom:22px;color:#fff;background:linear-gradient(rgba(13,11,9,.55),rgba(13,11,9,0));transition:background .4s,padding .4s}
+nav.solid{background:rgba(13,11,9,.94);padding-top:14px;padding-bottom:14px;border-bottom:1px solid var(--line)}
+nav .logo{font:900 20px var(--serif);letter-spacing:.06em}
+nav ul{display:flex;gap:28px;list-style:none;margin:0 auto;padding:0;font-size:15px}
+nav ul a{opacity:.75;transition:opacity .3s}
+nav ul a:hover{opacity:1}
+.cta{display:inline-flex;align-items:center;min-height:44px;padding:0 22px;border-radius:999px;background:var(--acc);color:#111;font:700 15px var(--sans);border:0;cursor:pointer;transition:transform .4s var(--ease)}
+.cta:hover{transform:scale(1.04)}
+nav .cta{margin-left:auto}
+a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px solid var(--acc);outline-offset:3px}
+
+/* hero */
+.hero{min-height:100vh;min-height:100svh;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);align-items:center;gap:4vw;padding-top:110px;padding-bottom:6vh;position:relative}
+.hero .who{margin:0 0 2vh;color:var(--mute);font-size:15px;opacity:0;transform:translateY(14px);transition:opacity 1s var(--ease) .1s,transform 1s var(--ease) .1s}
+.hero h1{margin:0;font:900 clamp(84px,12.5vw,210px)/1 var(--serif);letter-spacing:-.02em;display:flex}
+.hero h1 span{display:block;overflow:hidden;padding:.04em 0 .1em}
+.hero h1 i{display:block;font-style:normal;transform:translateY(105%);transition:transform 1.3s var(--ease)}
+.hero h1 span:nth-child(2) i{transition-delay:.07s}.hero h1 span:nth-child(3) i{transition-delay:.14s}
+.hero .lead{margin:3vh 0 0;max-width:20em;font:400 clamp(19px,1.7vw,24px)/1.6 var(--serif);color:#d9d2c6;opacity:0;transform:translateY(14px);transition:opacity 1s var(--ease) .45s,transform 1s var(--ease) .45s}
+.hero .acts{display:flex;gap:12px;flex-wrap:wrap;margin-top:4.5vh;opacity:0;transition:opacity 1s var(--ease) .6s}
+.on .hero h1 i,.on .hero .who,.on .hero .lead{transform:none;opacity:1}.on .hero .acts{opacity:1}
+.reels{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1.4vw;align-items:start;max-width:min(46vw,94vh)}
+.reels figure{margin:0;aspect-ratio:9/16;border-radius:14px;overflow:hidden;background:#1a1714;position:relative;opacity:0;translate:0 60px;transition:opacity 1.2s var(--ease),translate 1.4s var(--ease)}
+.reels figure:nth-child(1){margin-top:9vh;transition-delay:.25s}.reels figure:nth-child(2){transition-delay:.4s}.reels figure:nth-child(3){margin-top:5vh;transition-delay:.55s}
+.on .reels figure{opacity:1;translate:0 0}
+.reels video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.reels figcaption{position:absolute;left:10px;bottom:10px;font-size:12px;color:#fff;background:rgba(13,11,9,.6);padding:2px 10px;border-radius:999px}
+.snd{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 16px;border-radius:999px;border:1px solid var(--line);background:transparent;color:var(--ink);font:500 14px var(--sans);cursor:pointer}
+.snd[aria-pressed="true"]{border-color:var(--ink)}
+.snd i{width:8px;height:8px;border-radius:50%;background:var(--mute);font-style:normal}
+.snd[aria-pressed="true"] i{background:var(--acc)}
+nav .snd{margin-left:auto}
+nav .snd+.cta{margin-left:0}
+
+/* statement */
+.statement{padding-top:22vh;padding-bottom:18vh}
+.statement p{margin:0 auto;max-width:21em;font:400 clamp(26px,3.6vw,52px)/1.5 var(--serif)}
+.statement .w{opacity:.16;transition:opacity .4s}
+.statement .w.lit{opacity:1}
+.figs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:1px solid var(--line);margin-top:16vh}
+.figs div{padding:28px 24px 0 0}
+.figs b{display:block;font:400 clamp(40px,6vw,92px)/1 var(--lat);letter-spacing:-.03em}
+.figs span{color:var(--mute);font-size:15px}
+
+/* reel */
+.reel{position:relative}
+.reel .pin{display:flex;flex-direction:column;gap:4vh;padding:10vh 0 2vh}
+.head{display:flex;justify-content:space-between;align-items:flex-end;gap:24px}
+h2{margin:0;font:900 clamp(34px,4.6vw,64px)/1.1 var(--serif);letter-spacing:-.01em}
+.head p{margin:0;color:var(--mute);max-width:24em;font-size:15px}
+.track{display:flex;gap:2vw;overflow-x:auto;overscroll-behavior-x:contain;scrollbar-width:none;padding:0 max(5vw,20px) 8px;scroll-padding-left:max(5vw,20px);cursor:grab}
+.track::-webkit-scrollbar{display:none}
+.track.drag{cursor:grabbing;user-select:none}
+#s-edit .rows{margin-top:6vh}.track.drag .work{pointer-events:none}
+.rail-nav{display:flex;align-items:center;gap:10px}.rail-nav.none{display:none}
+.bleed{margin-left:calc(-1 * max(5vw,20px));margin-right:calc(-1 * max(5vw,20px))}
+.sv .rail-nav{margin-top:28px}
+.arw{width:48px;height:48px;border-radius:50%;border:1px solid var(--line);background:transparent;color:var(--ink);font:400 20px var(--sans);cursor:pointer;transition:opacity .3s,background .3s}
+.arw:hover:not(:disabled){background:rgba(255,255,255,.08)}.arw:disabled{opacity:.3;cursor:default}
+.rail-nav .hint{margin-left:12px;color:var(--mute);font-size:14px}
+@media(pointer:coarse){.rail-nav{display:none}}
+.clip{flex:none;width:min(24vw,46vh);position:relative}
+.clip .v{aspect-ratio:9/16;border-radius:12px;overflow:hidden;background:#1a1714;position:relative}
+.clip video,.clip img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform 1.2s var(--ease)}
+.clip:hover video{transform:scale(1.04)}
+.clip h3{margin:14px 0 0;font:500 16px var(--sans)}
+.clip span{font-size:13px;color:var(--mute)}
+
+/* viral list */
+.list{padding-top:18vh;padding-bottom:8vh}
+.rows{margin-top:6vh;border-top:1px solid var(--line)}
+.row{display:grid;grid-template-columns:4em minmax(0,1fr) auto;gap:24px;align-items:baseline;padding:22px 0;border-bottom:1px solid var(--line);transition:padding .5s var(--ease),color .3s}
+.row .n{font:400 14px var(--lat);color:var(--mute)}
+.row .t{font:400 clamp(18px,2vw,26px)/1.4 var(--serif)}
+.row .v{font:400 clamp(18px,2vw,26px) var(--lat);white-space:nowrap}
+.row:hover{padding-left:14px}
+.row:hover .t{color:#fff}
+.note{margin:18px 0 0;color:var(--mute);font-size:14px}
+
+/* services */
+.svc{padding-top:14vh;padding-bottom:14vh}
+.srow{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr) auto;gap:16px 40px;align-items:baseline;padding:30px 0;border-bottom:1px solid var(--line)}
+.srow h3{margin:0;font:900 clamp(22px,2.4vw,32px)/1.2 var(--serif)}
+.srow p{margin:0;color:var(--mute)}
+.srow b{font:400 clamp(20px,2vw,26px) var(--lat);white-space:nowrap}
+.srow b small{font:400 14px var(--sans);color:var(--mute)}
+.peek{position:fixed;left:0;top:0;width:180px;aspect-ratio:9/16;border-radius:10px;overflow:hidden;pointer-events:none;z-index:30;opacity:0;transform:translate(-50%,-50%) scale(.8);transition:opacity .35s,scale .35s}
+.peek.show{opacity:1}
+.peek video{width:100%;height:100%;object-fit:cover}
+
+.intro{padding-top:18vh}
+.sv{padding-top:10vh;padding-bottom:2vh}
+.svh{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr) auto;gap:12px 40px;align-items:baseline;padding:28px 0 32px;border-top:1px solid var(--line)}
+.svh h3{margin:0;font:900 clamp(24px,2.8vw,38px)/1.2 var(--serif)}
+.svh p{margin:0;color:var(--mute)}
+.svh b{font:400 clamp(20px,2vw,26px) var(--lat);white-space:nowrap}
+.svh b small{font:400 14px var(--sans);color:var(--mute)}
+.sub{margin:0 0 24px;color:var(--mute);font-size:14px}
+.grid4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:2vw}
+.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:2vw;max-width:1000px}
+.work{display:block;text-align:left;background:none;border:0;padding:0;color:inherit;font:inherit;cursor:pointer;width:100%}
+.work .v{aspect-ratio:9/16;border-radius:12px;overflow:hidden;position:relative;background:#1a1714}
+.work img,.work video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform 1.2s var(--ease)}
+.work video{opacity:0;transition:opacity .4s,transform 1.2s var(--ease)}
+.work.playing video{opacity:1}
+.work:hover img,.work:hover video{transform:scale(1.04)}
+.work h4{margin:14px 0 2px;font:500 16px/1.5 var(--sans)}
+.work .r{font-size:13px;color:var(--mute)}
+.track .work{flex:none;width:min(21vw,40vh)}
+.badge{position:absolute;left:10px;bottom:10px;background:rgba(13,11,9,.72);padding:4px 12px;border-radius:999px;font:500 13px var(--lat)}
+.deliv{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:32px}
+.deliv li{color:var(--mute);font-size:15px}
+.deliv b{display:block;color:var(--ink);font:500 18px var(--sans);margin-bottom:6px}
+#s-ai .svh{border-top:1px solid var(--line)}
+.lb{position:fixed;inset:0;z-index:70;background:rgba(8,7,6,.94);display:grid;place-items:center;padding:24px}
+.lb[hidden]{display:none}
+.lb video{height:min(88vh,1280px);max-width:92vw;aspect-ratio:9/16;border-radius:12px;background:#000}
+.lb.wide video{height:auto;width:min(92vw,calc(88vh*16/9),1600px);aspect-ratio:16/9}
+.wides{margin-top:56px;display:grid;gap:40px}
+.work.wide{display:grid;grid-template-columns:minmax(0,1.9fr) minmax(0,1fr);gap:20px 40px;align-items:end}
+.work.wide .v{aspect-ratio:16/9}
+.work.wide .tx{padding-bottom:6px}
+.work.wide .tag{display:inline-block;margin-bottom:14px;padding:4px 12px;border:1px solid var(--line);border-radius:999px;font-size:12px;letter-spacing:.08em;color:var(--mute)}
+.work.wide h4{margin:0 0 8px;font:900 clamp(22px,2.4vw,32px)/1.3 var(--serif)}
+.work.wide p{margin:12px 0 0;color:var(--mute);font-size:14px;line-height:1.8}
+@media(max-width:760px){.work.wide{grid-template-columns:1fr}.wides{margin-top:40px}}
+.lb .x{position:absolute;top:18px;right:18px;min-height:44px;padding:0 18px;border-radius:999px;border:1px solid var(--line);background:transparent;color:var(--ink);font:500 15px var(--sans);cursor:pointer}
+#s-threads{padding-bottom:4vh}
+#s-edit .grid3{margin-bottom:0}
+#process{padding-top:16vh}
+/* process */
+.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:32px;margin-top:6vh;padding:0;list-style:none;counter-reset:s}
+.steps li{border-top:1px solid var(--line);padding-top:20px;counter-increment:s}
+.steps li::before{content:counter(s,decimal-leading-zero);font:400 14px var(--lat);color:var(--mute)}
+.steps h3{margin:10px 0 6px;font:500 19px var(--sans)}
+.steps p{margin:0;color:var(--mute);font-size:15px}
+
+/* faq */
+.faq{padding-top:18vh}
+.qa{margin-top:6vh;border-top:1px solid var(--line);max-width:900px}
+.qa details{border-bottom:1px solid var(--line)}
+.qa summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;gap:20px;padding:22px 0;font:500 19px/1.5 var(--sans)}
+.qa summary::-webkit-details-marker{display:none}
+.qa summary::after{content:"+";font:400 22px/1 var(--lat);color:var(--mute);transition:transform .4s var(--ease)}
+.qa details[open] summary::after{transform:rotate(45deg)}
+.qa p{margin:0 0 22px;color:#cfc8bd;max-width:40em}
+
+/* contact */
+.contact{padding-top:20vh;padding-bottom:10vh}
+.contact h2{font-size:clamp(40px,7.4vw,120px);line-height:1.08;max-width:9em}
+.about{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:40px 6vw;margin-top:12vh}
+.about p{margin:0 0 14px;color:#cfc8bd;max-width:34em}
+form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px 20px}
+label{display:grid;gap:6px;font-size:14px;color:var(--mute)}
+.full{grid-column:1/-1}
+input,select,textarea{font:16px/1.4 var(--sans);color:var(--ink);background:transparent;border:0;border-bottom:1px solid var(--line);padding:10px 0;min-height:44px;width:100%;border-radius:0}
+select option{color:#111}
+textarea{min-height:90px;resize:vertical}
+input:focus,select:focus,textarea:focus{border-bottom-color:var(--ink);outline:none}
+.err{grid-column:1/-1;margin:0;color:#ff9a8a;font-size:14px;min-height:1em}
+#out{display:none;margin-top:28px;border:1px solid var(--line);border-radius:12px;padding:20px}
+#out.on{display:block}
+#out pre{white-space:pre-wrap;font:15px/1.7 var(--sans);margin:0 0 16px}
+.mailto a{color:var(--ink);border-bottom:1px solid var(--line)}
+.on-touch{display:none}@media(pointer:coarse){.on-fine{display:none}.on-touch{display:inline}}
+.reveal{background:none;border:0;padding:0;font:inherit;color:var(--ink);border-bottom:1px solid var(--line);cursor:pointer;min-height:24px}
+footer .reveal,footer a{color:inherit}
+.ghost{background:transparent;color:var(--ink);border:1px solid var(--line)}
+footer{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;padding-top:28px;padding-bottom:28px;border-top:1px solid var(--line);color:var(--mute);font-size:13px}
+
+.cursor{position:fixed;left:0;top:0;width:12px;height:12px;border-radius:50%;background:var(--ink);pointer-events:none;z-index:60;transform:translate(-50%,-50%);display:grid;place-items:center;font:500 13px var(--sans);color:#111;opacity:0;transition:width .4s var(--ease),height .4s var(--ease),background .3s,opacity .3s}
+.cursor.live{opacity:1}
+.cursor.big{width:84px;height:84px;background:var(--acc)}
+.cursor span{opacity:0;transition:opacity .2s}.cursor.big span{opacity:1}
+@media(pointer:coarse){.cursor,.peek,.snd{display:none}nav .snd+.cta{margin-left:auto}}
+
+@media(max-width:760px){
+ nav ul{display:none}
+ .hero{grid-template-columns:minmax(0,1fr);padding-top:100px;gap:6vh}
+ .reels{max-width:none;gap:10px}
+ .snd{padding:0 12px}
+  .figs{grid-template-columns:minmax(0,1fr)}
+ .reel .pin{position:static;height:auto;padding:12vh 0}
+ .track{transform:none!important;overflow-x:auto;scroll-snap-type:x mandatory;padding-right:20px;padding-bottom:8px}
+ .clip,.track .work{width:62vw;scroll-snap-align:start}
+ .head{flex-direction:column;align-items:flex-start}
+ .row{grid-template-columns:2.6em minmax(0,1fr) auto;gap:12px}
+ .svh h3{font-size:22px}.svh b{font-size:18px}
+ .faq summary{font-size:17px}
+ .srow,.svh{grid-template-columns:minmax(0,1fr) auto}.srow p,.svh p{grid-column:1/-1;grid-row:2}
+ .grid4,.grid3{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}.deliv{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .steps{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .about,form{grid-template-columns:minmax(0,1fr)}
+}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{transition-duration:.01ms!important;animation:none!important}.hero h1 i{transform:none}.hero .who,.hero .lead,.hero .acts,.reels figure{opacity:1;transform:none;translate:none}}
+</style>
+</head>
+<body>
+<div class="cursor" aria-hidden="true"><span>播放</span></div>
+<div class="peek" aria-hidden="true"><video disablepictureinpicture muted loop playsinline preload="none"></video></div>
+
+<div class="lb" id="lb" hidden role="dialog" aria-label="作品播放"><button class="x" type="button">關閉</button><video controls playsinline controlslist="nodownload noplaybackrate" disablepictureinpicture></video></div>
+<nav class="pad"><a class="logo" href="#top">就是醬</a>
+  <ul><li><a href="#work">服務與作品</a></li><li><a href="#s-ai">AI 作品</a></li><li><a href="#process">流程</a></li><li><a href="#faq">常見問題</a></li><li><a href="#contact">聯絡</a></li></ul>
+  <button class="snd" type="button" aria-pressed="false" id="snd"><i></i>聲音 關</button><a class="cta" href="#contact">詢問合作</a></nav>
+
+<header class="hero pad" id="top">
+  <div>
+    <p class="who">短影音製作工作室</p>
+    <h1 aria-label="就是醬"><span><i>就</i></span><span><i>是</i></span><span><i>醬</i></span></h1>
+    <p class="lead">把最好看的三秒放在最前面。剪輯、拍攝、AI 生成，從素材到成片一次完成。</p>
+    <div class="acts"><a class="cta" href="#work">看作品</a><a class="cta ghost" href="#contact">詢問合作</a></div>
+  </div>
+  <div class="reels" aria-hidden="true">
+    <figure data-par=".06"><video disablepictureinpicture muted playsinline loop autoplay preload="auto" poster="media/grandpa.jpg" src="media/grandpa.mp4"></video></figure>
+    <figure data-par="-.04"><video disablepictureinpicture muted playsinline loop autoplay preload="auto" poster="media/shiba.jpg" src="media/shiba.mp4"></video></figure>
+    <figure data-par=".1"><video disablepictureinpicture muted playsinline loop autoplay preload="auto" poster="media/angel.jpg" src="media/angel.mp4"></video></figure>
+  </div>
+</header>
+
+<section class="statement pad">
+  <p id="say">我們做的事很簡單：從素材裡找出最有梗的那幾秒，排到最前面，再用字卡、音效和節奏，讓人一路看到最後。</p>
+  <div class="figs"><div><b>32</b><span>則參與剪輯作品破百萬觀看</span></div><div><b>7,700萬+</b><span>參與剪輯作品累計觀看</span></div><div><b>671萬</b><span>單支最高觀看</span></div></div>
+</section>
+
+<section id="work">
+  <div class="pad head intro"><h2>服務與作品</h2><p>依服務分類，每一區放對應的作品。以下為起價，實際報價依支數、秒數與交期調整，長期合作另有月方案。</p></div>
+
+  <article class="sv pad" id="s-com">
+    <header class="svh"><h3>商業短影音</h3><p>品牌產品、代言見證、建案宣傳。依品牌調性設計字卡與節奏，讓廣告看起來不像廣告。</p><b>$3,000 <small>起／支</small></b></header>
+    <p class="sub"><span class="on-fine">滑過可預覽，點開看完整影片；打開右上角「聲音」可直接聽。</span><span class="on-touch">點畫面看完整影片（有聲）。</span></p>
+    <div class="track bleed" id="g-biz" tabindex="0" aria-label="商業短影音作品，可左右捲動"></div>
+    <div class="rail-nav"><button class="arw" type="button" data-dir="-1" aria-label="上一組">←</button><button class="arw" type="button" data-dir="1" aria-label="下一組">→</button><span class="hint">滑鼠停在作品上滾動、觸控板左右滑，或按住拖曳</span></div>
+    <div class="wides">
+      <button class="work wide" type="button" data-v data-full="media/w/wide1.mp4"><div class="v"><img src="media/w/wide1.jpg" alt=""><video disablepictureinpicture muted loop playsinline preload="none" src="media/w/wide1_p.mp4"></video></div><div class="tx"><span class="tag">橫式 16:9</span><h4>再見！臺南百年月台</h4><span class="r">剪輯、字卡、節奏｜0:27</span><p>鐵路地下化前，記錄臺南車站百年月台的最後身影。橫式版本適合 YouTube、官網與活動螢幕播放。</p></div></button>
+    </div>
+  </article>
+
+  <article class="sv pad" id="s-edit">
+    <header class="svh"><h3>短影音剪輯</h3><p>你提供素材，我負責抓節奏、上字幕、配樂與音效，可升級綜藝字卡與花字。</p><b>$1,500 <small>起／支</small></b></header>
+    <p class="sub">媒體剪輯實績：於媒體任職期間剪輯，畫面來自原作者，剪輯、標題與字卡由我們製作。點畫面看原貼文。</p>
+    <div class="track bleed" id="g-viral" tabindex="0" aria-label="媒體剪輯實績，可左右捲動"></div>
+    <div class="rail-nav"><button class="arw" type="button" data-dir="-1" aria-label="上一組">←</button><button class="arw" type="button" data-dir="1" aria-label="下一組">→</button><span class="hint">滑鼠停在作品上滾動、觸控板左右滑，或按住拖曳</span></div>
+    <div class="rows" id="rows"></div>
+  </article>
+
+  <article class="sv pad" id="s-biz">
+    <header class="svh"><h3>電商量產與拍攝</h3><p>從企劃、拍攝到剪輯一次包辦。同一批素材剪成多支不同開頭的版本，方便投流測試。</p><b>$500 <small>起／支，10 支起</small></b></header>
+    <ul class="deliv"><li><b>電商量產</b>產品口播、開箱、使用情境，批量交付</li><li><b>個人 IP</b>規劃固定系列，幫你穩定產出</li><li><b>拍攝＋剪輯一條龍</b>企劃、拍攝到成片，$4,000 起／支</li><li><b>交付</b>直式 MP4，可加封面與不同尺寸</li></ul>
+  </article>
+
+  <section class="reel" id="s-ai">
+    <div class="pin">
+      <div class="pad"><header class="svh"><h3>AI 影片生成</h3><p>從角色、分鏡到配音，用 AI 做出有電影感的短片，也能補上實拍拍不到的畫面。</p><b>$3,000 <small>起</small></b></header></div>
+      <div class="track" id="track" tabindex="0" aria-label="AI 作品，可左右捲動"></div>
+      <div class="pad"><div class="rail-nav"><button class="arw" type="button" data-dir="-1" aria-label="上一組">←</button><button class="arw" type="button" data-dir="1" aria-label="下一組">→</button><span class="hint">滑鼠停在作品上滾動、觸控板左右滑，或按住拖曳</span></div></div>
+    </div>
+  </section>
+
+  <article class="sv pad" id="s-threads">
+    <header class="svh"><h3>Threads 社群海巡</h3><p>幫品牌在熱門討論裡自然出現，你只要確認內容。</p><b>$5,000 <small>起／月</small></b></header>
+    <ul class="deliv"><li><b>每日串文</b>依品牌語氣撰寫一則串文</li><li><b>精選留言</b>每天挑出熱門討論，寫好留言草稿</li><li><b>確認後發布</b>你確認後自行發布，或加購代發</li><li><b>每週報告</b>整理互動成效與下週話題建議</li></ul>
+  </article>
+</section>
+
+<section class="pad" id="process">
+  <div class="head"><h2>合作流程</h2><p>一般剪輯案約 5～7 個工作天交初剪。</p></div>
+  <ol class="steps">
+    <li><h3>聊需求</h3><p>影片類型、支數、預算和參考影片。</p></li>
+    <li><h3>確認報價</h3><p>給完整報價與時程，付 50% 訂金後開始。</p></li>
+    <li><h3>交初剪</h3><p>先確認節奏與風格，每支含 2 次修改。</p></li>
+    <li><h3>交片結案</h3><p>交付 MP4 成片，收到尾款後結案。</p></li>
+  </ol>
+</section>
+
+<section class="pad faq" id="faq">
+  <div class="head"><h2>常見問題</h2><p>沒看到你的問題，直接寫信問我們。</p></div>
+  <div class="qa">
+    <details><summary>素材要怎麼給？</summary><p>用 Google 雲端或其他雲端硬碟分享連結即可，手機直接拍的直式影片也可以剪。開工前會先確認素材夠不夠用。</p></details>
+    <details><summary>多久可以交片？</summary><p>一般剪輯約 5～7 個工作天交初剪，確認後 2～3 天交成片。急件可以討論，會另外加價。</p></details>
+    <details><summary>可以修改幾次？</summary><p>每支含 2 次修改，例如調整字幕、換音樂、修剪片段。要重新改結構或換腳本，會另外報價。</p></details>
+    <details><summary>影片可以拿去下廣告嗎？</summary><p>可以。交片後可用於你的社群與廣告投放，報價時說明用途，我們會依投放需求準備不同開頭版本。</p></details>
+    <details><summary>怎麼付款？有發票嗎？</summary><p>確認報價後先付 50% 訂金開工，交片後付尾款，以銀行轉帳為主。目前不開立發票，公司客戶可以開立勞務報酬單。</p></details>
+    <details><summary>可以只剪不拍嗎？</summary><p>可以。你提供素材，我們負責剪輯；需要拍攝時，再加上拍攝費用。</p></details>
+  </div>
+</section>
+
+<section class="contact pad" id="contact">
+  <h2>一起做一支會被看完的影片</h2>
+  <div class="about">
+    <div>
+      <p>我們用 Premiere Pro 與剪映製作，擅長判斷題材重點、設計綜藝字卡與花字，也把 AI 語音、角色配音和 AI 動畫放進製作流程，同樣的預算能做出更多內容。</p>
+      <p>工作室也經營自己的自媒體，持續測試什麼樣的開頭和節奏留得住人。</p>
+      <p class="mailto">直接寫信：<button class="reveal" type="button" data-mail>點此顯示 Email</button></p>
+    </div>
+    <div>
+      <form id="f" novalidate>
+        <label>稱呼<input id="q-name" autocomplete="name" maxlength="40"></label>
+        <label>你的 Email<input id="q-mail" type="email" autocomplete="email" maxlength="100"></label>
+        <label>服務類型<select id="q-type"><option>短影音剪輯</option><option>商業短影音</option><option>電商量產短片</option><option>拍攝＋剪輯一條龍</option><option>AI 影片生成</option><option>Threads 社群海巡</option><option>還不確定</option></select></label>
+        <label>預算區間<select id="q-budget"><option>$5,000 以下</option><option>$5,000～$15,000</option><option>$15,000～$30,000</option><option>$30,000 以上</option><option>還不確定</option></select></label>
+        <label class="full">需求說明<textarea id="q-msg" maxlength="1500" placeholder="商品或主題、支數、交期、參考影片連結（1,500 字內）"></textarea></label>
+        <p class="err" id="err" role="alert"></p>
+        <div class="full"><button class="cta" type="submit">整理詢價內容</button></div>
+      </form>
+      <div id="out" aria-live="polite"><pre id="msg"></pre><button class="cta" type="button" id="copy">複製內容</button> <a class="cta ghost" id="mail" href="#">開啟 Email</a></div>
+    </div>
+  </div>
+</section>
+
+<footer class="pad"><span>就是醬 短影音製作工作室</span><span>首頁與 AI 短片畫面皆為就是醬以 AI 生成的作品｜<button class="reveal" type="button" data-mail>顯示 Email</button></span></footer>
+
+<script>
+{
+const EMAIL = ['viwuhi', 'gmail' + '.' + 'com'].join('\u0040');
+document.querySelectorAll('[data-mail]').forEach(b => b.addEventListener('click', () => { const a = document.createElement('a'); a.href = 'mailto:' + EMAIL; a.textContent = EMAIL; b.replaceWith(a); a.focus(); }));
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const fine = matchMedia('(pointer: fine)').matches;
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+const fmt = t => Math.floor(t/60) + ':' + String(Math.round(t%60)).padStart(2,'0');
+const workCard = (w, tag) => `<${tag} class="work${w.clip ? ' clip' : ''}" data-v ${w.full ? `data-full="media/w/${w.id}.mp4"` : ''} ${w.href ? `href="${w.href}" target="_blank" rel="noopener"` : ''} ${tag === 'button' ? 'type="button"' : ''}><div class="v"><img src="${w.img}" alt="" loading="lazy">${w.prev ? `<video disablepictureinpicture muted loop playsinline preload="none" src="${w.prev}"></video>` : ''}${w.badge ? `<span class="badge">${esc(w.badge)}</span>` : ''}</div><h4>${esc(w.t)}</h4><span class="r">${esc(w.r)}</span></${tag}>`;
+
+const viralCards = [
+  {img:'media/w/v1.jpg', t:'有色犬無誤', r:'黃金獵犬咬裙子還被現場抓包', badge:'671 萬觀看', href:'https://www.facebook.com/share/r/1EPNYUJk9m/'},
+  {img:'media/w/v4.jpg', t:'跳舞太忘我', r:'原民弟雨中熱舞超搶鏡', badge:'522 萬觀看', href:'https://www.facebook.com/share/r/14RfgXkw3Nf/'},
+  {img:'media/w/v3.jpg', t:'毛孩被彈飛', r:'女子跳船失誤，狗狗旋轉上天', badge:'327 萬觀看', href:'https://www.facebook.com/share/r/16VNYB89pc/'},
+  {img:'media/w/v2.jpg', t:'叫你不陪我散步', r:'爸享受按摩，下秒被二哈踩爆', badge:'109 萬觀看', href:'https://www.facebook.com/share/r/19VbaQ4xo2/'}];
+document.getElementById('g-viral').innerHTML = viralCards.map(w => workCard(w,'a')).join('').replace(/ loading="lazy"/g, '');
+
+const viral = [['我獨自結婚','新郎送醫，她自己完成婚禮',593,'https://www.facebook.com/share/r/17CrPE4ra8/'],['爸太皮惹','帶娃看水樂園，一收傘孩子被潑濕',498,'https://www.facebook.com/share/r/1CWQhSJdDi/'],['防空警報響起','地瓜還在烤，老闆已經趴地避難',491,'https://www.facebook.com/share/r/1C73hQHJrW/'],['抹布會動？','黑貴賓趴桌，阿北擦下去嚇一跳',458,'https://www.facebook.com/share/r/1CefqqJZ2z/'],['有點毛毛的','4 歲童預言，下秒櫃台玻璃爆裂',329,'https://www.facebook.com/share/r/16xfqkHvui/'],['有點尷尬','下車理論忘了拉手煞',260,'https://www.facebook.com/share/r/1BUYuZnnYh/']];
+document.getElementById('rows').innerHTML = viral.map((r,i) => `<a class="row" href="${r[3]}" target="_blank" rel="noopener"><span class="n">${String(i+5).padStart(2,'0')}</span><span class="t">${esc(r[0])}｜${esc(r[1])}</span><span class="v">${r[2]} 萬</span></a>`).join('') + `<p class="note">共 32 則參與剪輯的作品觀看數破百萬。</p>`;
+
+const biz = [
+  {id:'biz1', t:'保健食品｜網紅開箱口播', r:'剪輯、字卡、特效｜0:59', full:1},
+  {id:'biz2', t:'保健食品｜代言人分享', r:'剪輯、字卡、轉場｜1:11', full:1},
+  {id:'biz3', t:'建案｜生活圈宣傳', r:'剪輯、字幕、節奏｜0:51', full:1}];
+document.getElementById('g-biz').innerHTML = biz.map(w => workCard({...w, img:`media/w/${w.id}.jpg`, prev:`media/w/${w.id}_p.mp4`}, 'button')).join('').replace(/ loading="lazy"/g, '');
+
+const ai = [
+  {id:'ai1', t:'POV：當孟婆想辭職', r:'地府系列｜完整作品 0:24', full:1},
+  {id:'ai2', t:'時隔八年的重逢', r:'地府系列｜完整作品 0:28', full:1},
+  {id:'ai3', t:'如何暗示曖昧對象', r:'情境短劇｜完整作品 0:16', full:1},
+  {id:'ai4', t:'過海關', r:'3D 動畫風｜完整作品 0:18', full:1}].map(w => ({...w, img:`media/w/${w.id}.jpg`, prev:`media/w/${w.id}_p.mp4`, clip:1}));
+const aiClips = [
+  {id:'cry', t:'柴犬與女孩', r:'溫馨短劇｜完整作品 0:22'},
+  {id:'tv', t:'偷看電視', r:'懷舊系列｜完整作品 0:15'}].map(w => ({...w, img:`media/${w.id}.jpg`, prev:`media/${w.id}.mp4`, full:1, clip:1}));
+document.getElementById('track').innerHTML = ai.concat(aiClips).map(w => workCard(w, w.full ? 'button' : 'div')).join('').replace(/ loading="lazy"/g, '');
+
+/* intro */
+requestAnimationFrame(() => requestAnimationFrame(() => document.body.classList.add('on')));
+
+/* statement words */
+const say = document.getElementById('say');
+say.innerHTML = [...say.textContent].map(ch => `<span class="w">${esc(ch)}</span>`).join('');
+const words = [...say.querySelectorAll('.w')];
+
+/* scroll scenes: computed only when the page scrolls or resizes */
+const reel = document.querySelector('.reel'), track = document.getElementById('track');
+const figs = [...document.querySelectorAll('.reels figure')];
+const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
+let lastLit = -1, ticking = false;
+const frame = () => {
+  ticking = false;
+  const vh = innerHeight, y = scrollY;
+  if (!reduce && y < vh * 1.2) figs.forEach(f => f.style.transform = `translateY(${-y * f.dataset.par}px)`);
+  const r = say.getBoundingClientRect();
+  if (r.top < vh && r.bottom > 0) { const lit = Math.round(clamp((vh * .85 - r.top) / (r.height + vh * .35), 0, 1) * words.length); if (lit !== lastLit) { words.forEach((wd, i) => wd.classList.toggle('lit', i < lit)); lastLit = lit; } }
+};
+const navEl = document.querySelector('nav');
+const req = () => { navEl.classList.toggle('solid', scrollY > 40); if (!ticking) { ticking = true; requestAnimationFrame(frame); } };
+addEventListener('scroll', req, { passive: true });
+let scrolling = false, scrollT;
+const markScroll = () => { scrolling = true; clearTimeout(scrollT); scrollT = setTimeout(() => { scrolling = false; }, 180); };
+addEventListener('scroll', markScroll, { passive: true });
+/* 作品軌：原生左右捲動＋箭頭＋滑鼠拖曳（每一區都一樣） */
+document.querySelectorAll('.track').forEach(tr => {
+  tr.addEventListener('scroll', markScroll, { passive: true });
+  const nav = tr.nextElementSibling && (tr.nextElementSibling.matches('.rail-nav') ? tr.nextElementSibling : tr.nextElementSibling.querySelector('.rail-nav'));
+  const [prev, next] = nav ? nav.querySelectorAll('.arw') : [];
+  const step = () => { const c = tr.querySelector('.work'); return c ? (c.offsetWidth + parseFloat(getComputedStyle(tr).columnGap || 0)) * 2 : 400; };
+  const arrows = () => { if (!nav) return; const max = tr.scrollWidth - tr.clientWidth; nav.classList.toggle('none', max < 4); prev.disabled = tr.scrollLeft < 4; next.disabled = tr.scrollLeft > max - 4; };
+  if (nav) [prev, next].forEach(btn => btn.addEventListener('click', () => tr.scrollBy({ left: step() * btn.dataset.dir, behavior: reduce ? 'auto' : 'smooth' })));
+  tr.addEventListener('scroll', arrows, { passive: true });
+  addEventListener('resize', arrows); addEventListener('load', arrows); arrows();
+  let dragX = 0, dragL = 0, dragging = false, moved = false;
+  tr.addEventListener('pointerdown', e => { if (e.pointerType !== 'mouse' || e.button !== 0) return; dragging = true; moved = false; dragX = e.clientX; dragL = tr.scrollLeft; });
+  addEventListener('pointermove', e => { if (!dragging) return; const dx = e.clientX - dragX; if (!moved && Math.abs(dx) > 6) { moved = true; tr.classList.add('drag'); } if (moved) tr.scrollLeft = dragL - dx; });
+  addEventListener('pointerup', () => { if (!dragging) return; dragging = false; tr.classList.remove('drag'); });
+  tr.addEventListener('click', e => { if (moved) { e.stopPropagation(); e.preventDefault(); moved = false; } }, true);
+  tr.addEventListener('dragstart', e => e.preventDefault());
+  /* 游標在作品軌上：左右滑或上下滾都帶動左右，平滑緩動；滑到頭再交回頁面上下捲 */
+  let goal = null, anim = false;
+  const run = () => { const cur = tr.scrollLeft, d = goal - cur; if (Math.abs(d) < .5) { tr.scrollLeft = goal; goal = null; anim = false; return; } tr.scrollLeft = cur + (Math.abs(d) * .2 < 1 ? Math.sign(d) : d * .2); if (Math.round(tr.scrollLeft) === Math.round(cur) && Math.abs(d) >= 1) tr.scrollLeft = cur + Math.sign(d); requestAnimationFrame(run); };
+  tr.addEventListener('wheel', e => {
+    if (e.ctrlKey) return;
+    const k = e.deltaMode === 1 ? 16 : e.deltaMode === 2 ? innerHeight : 1, dx = e.deltaX * k, dy = e.deltaY * k;
+    const horiz = Math.abs(dx) >= 1 && Math.abs(dx) >= Math.abs(dy) * .6, d = horiz ? dx : dy;
+    if (!d) return;
+    const max = tr.scrollWidth - tr.clientWidth; if (max < 4) return;
+    const base = goal ?? tr.scrollLeft;
+    if ((d < 0 && base <= .5) || (d > 0 && base >= max - .5)) { if (horiz) e.preventDefault(); return; }
+    e.preventDefault(); markScroll();
+    goal = clamp(base + d * (horiz ? 2.4 : 1.6), 0, max);
+    if (!anim) { anim = true; requestAnimationFrame(run); }
+  }, { passive: false });
+});
+addEventListener('resize', req);
+addEventListener('load', req);
+frame();
+document.querySelectorAll('a[href^="#"]').forEach(a => a.addEventListener('click', e => { const t = document.querySelector(a.getAttribute('href')); if (!t) return; e.preventDefault(); t.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth' }); }));
+
+document.addEventListener('contextmenu', e => { if (e.target.closest('video, .work, .reels')) e.preventDefault(); });
+
+/* sound toggle */
+let sound = false;
+const snd = document.getElementById('snd');
+snd.addEventListener('click', () => { sound = !sound; snd.setAttribute('aria-pressed', sound); snd.lastChild.textContent = sound ? '聲音 開' : '聲音 關'; document.querySelectorAll('.work.playing video').forEach(v => v.muted = !sound); });
+
+/* previews play in view (touch) or on hover (mouse); click opens full video */
+const playP = el => { const v = el.querySelector('video'); if (!v) return; if (fine && el.dataset.full && v.getAttribute('src') !== el.dataset.full) v.src = el.dataset.full; v.muted = !(fine && sound); v.preload = 'auto'; v.play().then(() => el.classList.add('playing')).catch(() => { v.muted = true; v.play().then(() => el.classList.add('playing')).catch(() => {}); }); };
+const stopP = el => { const v = el.querySelector('video'); if (!v) return; v.pause(); v.muted = true; el.classList.remove('playing'); };
+const io = new IntersectionObserver(es => es.forEach(en => { if (en.isIntersecting && !fine) playP(en.target); else if (!en.isIntersecting) stopP(en.target); }), { threshold: .6 });
+document.querySelectorAll('.work').forEach(c => { io.observe(c); c.addEventListener('mouseenter', () => { if (!scrolling) playP(c); }); c.addEventListener('mousemove', () => { if (!scrolling && !c.classList.contains('playing')) playP(c); }); c.addEventListener('mouseleave', () => stopP(c)); });
+const lb = document.getElementById('lb'), lbv = lb.querySelector('video');
+const closeLb = () => { lbv.pause(); lbv.removeAttribute('src'); lbv.load(); lb.hidden = true; };
+document.querySelectorAll('[data-full]').forEach(b => b.addEventListener('click', () => { stopP(b); lbv.src = b.dataset.full; lb.classList.toggle('wide', b.classList.contains('wide')); lbv.muted = false; lb.hidden = false; lbv.play().catch(() => {}); lb.querySelector('.x').focus(); }));
+lb.addEventListener('click', e => { if (e.target === lb || e.target.classList.contains('x')) closeLb(); });
+addEventListener('keydown', e => { if (e.key === 'Escape' && !lb.hidden) closeLb(); });
+
+/* cursor + service peek */
+if (fine && !reduce) {
+  const cur = document.querySelector('.cursor'), peek = document.querySelector('.peek'), pv = peek.querySelector('video');
+  let mx = innerWidth / 2, my = innerHeight / 2, cx = mx, cy = my, px = mx, py = my;
+  addEventListener('mousemove', e => { mx = e.clientX; my = e.clientY; cur.classList.add('live'); });
+  const tick = () => { cx += (mx - cx) * .25; cy += (my - cy) * .25; px += (mx - px) * .12; py += (my - py) * .12; cur.style.left = cx + 'px'; cur.style.top = cy + 'px'; peek.style.left = px + 'px'; peek.style.top = py + 'px'; requestAnimationFrame(tick); };
+  tick();
+  document.querySelectorAll('[data-v]').forEach(el => { el.addEventListener('mouseenter', () => { if (!scrolling) cur.classList.add('big'); }); el.addEventListener('mousemove', () => cur.classList.add('big')); el.addEventListener('mouseleave', () => cur.classList.remove('big')); });
+  document.querySelectorAll('[data-peek]').forEach(el => { el.addEventListener('mouseenter', () => { pv.src = `media/${el.dataset.peek}.mp4`; pv.play().catch(() => {}); peek.classList.add('show'); }); el.addEventListener('mouseleave', () => { peek.classList.remove('show'); pv.pause(); }); });
+} else { document.querySelector('.cursor').remove(); }
+
+/* inquiry */
+const f = document.getElementById('f'), out = document.getElementById('out'), err = document.getElementById('err'), val = id => document.getElementById(id).value.trim();
+f.addEventListener('submit', e => {
+  e.preventDefault();
+  if (!val('q-name') || !val('q-mail')) { err.textContent = '請填寫稱呼和 Email，我們才能回覆你。'; return; }
+  err.textContent = '';
+  const text = `您好，我想詢問短影音製作報價。\n\n稱呼：${val('q-name')}\n聯絡 Email：${val('q-mail')}\n服務類型：${val('q-type')}\n預算區間：${val('q-budget')}\n需求說明：${val('q-msg') || '無'}`;
+  document.getElementById('msg').textContent = text;
+  const m = document.getElementById('mail');
+  if (EMAIL) m.href = `mailto:${EMAIL}?subject=${encodeURIComponent('短影音報價詢問｜' + val('q-name'))}&body=${encodeURIComponent(text)}`; else m.style.display = 'none';
+  out.classList.add('on');
+});
+document.getElementById('copy').addEventListener('click', async e => {
+  try { await navigator.clipboard.writeText(document.getElementById('msg').textContent); e.target.textContent = '已複製'; } catch (x) { e.target.textContent = '請手動選取文字'; }
+  setTimeout(() => e.target.textContent = '複製內容', 2000);
+});
+
+}
+</script>
+</body>
+</html>
