@@ -195,6 +195,8 @@ input:focus,select:focus,textarea:focus{border-bottom-color:var(--ink);outline:n
 .err{grid-column:1/-1;margin:0;color:#ff9a8a;font-size:14px;min-height:1em}
 #out{display:none;margin-top:28px;border:1px solid var(--line);border-radius:12px;padding:20px}
 #out.on{display:block}
+.send{display:flex;flex-wrap:wrap;gap:10px}#out .tip{margin:14px 0 0;color:var(--mute);font-size:14px}
+.about .line{display:flex;flex-wrap:wrap;align-items:center;gap:10px 18px;margin:26px 0 18px}
 #out pre{white-space:pre-wrap;font:15px/1.7 var(--sans);margin:0 0 16px}
 .mailto a{color:var(--ink);border-bottom:1px solid var(--line)}
 .on-touch{display:none}@media(pointer:coarse){.on-fine{display:none}.on-touch{display:inline}}
@@ -320,7 +322,7 @@ footer{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;paddin
 </section>
 
 <section class="pad faq" id="faq">
-  <div class="head"><h2>常見問題</h2><p>沒看到你的問題，直接寫信問我們。</p></div>
+  <div class="head"><h2>常見問題</h2><p>沒看到你的問題，直接用 LINE 或 Email 問我們。</p></div>
   <div class="qa">
     <details><summary>素材要怎麼給？</summary><p>用 Google 雲端或其他雲端硬碟分享連結即可，手機直接拍的直式影片也可以剪。開工前會先確認素材夠不夠用。</p></details>
     <details><summary>多久可以交片？</summary><p>一般剪輯約 5～7 個工作天交初剪，確認後 2～3 天交成片。需要 3 天內交片算急件，加收 30%。</p></details>
@@ -338,7 +340,8 @@ footer{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;paddin
     <div>
       <p>我們用 Premiere Pro 與剪映製作，擅長判斷題材重點、設計綜藝字卡與花字，也把 AI 語音、角色配音和 AI 動畫放進製作流程，同樣的預算能做出更多內容。</p>
       <p>工作室也經營自己的自媒體，持續測試什麼樣的開頭和節奏留得住人。</p>
-      <p class="mailto">直接寫信：<button class="reveal" type="button" data-mail>點此顯示 Email</button></p>
+      <p class="line"><a class="cta" href="https://line.me/R/ti/p/%40272rscvm" target="_blank" rel="noopener">加 LINE 詢問</a><span>LINE ID：@272rscvm</span></p>
+      <p class="mailto">或直接寫信：<button class="reveal" type="button" data-mail>點此顯示 Email</button></p>
     </div>
     <div>
       <form id="f" novalidate>
@@ -350,12 +353,12 @@ footer{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;paddin
         <p class="err" id="err" role="alert"></p>
         <div class="full"><button class="cta" type="submit">整理詢價內容</button></div>
       </form>
-      <div id="out" aria-live="polite"><pre id="msg"></pre><button class="cta" type="button" id="copy">複製內容</button> <a class="cta ghost" id="mail" href="#">開啟 Email</a></div>
+      <div id="out" aria-live="polite"><pre id="msg"></pre><div class="send"><a class="cta" id="line" href="https://line.me/R/ti/p/%40272rscvm" target="_blank" rel="noopener">用 LINE 傳送</a><button class="cta ghost" type="button" id="copy">複製內容</button><a class="cta ghost" id="mail" href="#">開啟 Email</a></div><p class="tip on-fine">按「用 LINE 傳送」會先複製內容，加好友後貼上即可。</p><p class="tip on-touch">按「用 LINE 傳送」會開啟 LINE 並帶入內容，按下傳送即可。</p></div>
     </div>
   </div>
 </section>
 
-<footer class="pad"><span>就是醬 短影音製作工作室</span><span>首頁與 AI 短片畫面皆為就是醬以 AI 生成的作品｜<button class="reveal" type="button" data-mail>顯示 Email</button></span></footer>
+<footer class="pad"><span>就是醬 短影音製作工作室</span><span>首頁與 AI 短片畫面皆為就是醬以 AI 生成的作品｜<a href="https://line.me/R/ti/p/%40272rscvm" target="_blank" rel="noopener">LINE</a>｜<button class="reveal" type="button" data-mail>顯示 Email</button></span></footer>
 
 <script>
 {
@@ -494,10 +497,12 @@ f.addEventListener('submit', e => {
   err.textContent = '';
   const text = `您好，我想詢問短影音製作報價。\n\n稱呼：${val('q-name')}\n聯絡 Email：${val('q-mail')}\n服務類型：${val('q-type')}\n預算區間：${val('q-budget')}\n需求說明：${val('q-msg') || '無'}`;
   document.getElementById('msg').textContent = text;
+  if (!fine) document.getElementById('line').href = 'https://line.me/R/oaMessage/%40272rscvm/?' + encodeURIComponent(text);
   const m = document.getElementById('mail');
   if (EMAIL) m.href = `mailto:${EMAIL}?subject=${encodeURIComponent('短影音報價詢問｜' + val('q-name'))}&body=${encodeURIComponent(text)}`; else m.style.display = 'none';
   out.classList.add('on');
 });
+document.getElementById('line').addEventListener('click', () => { if (navigator.clipboard) navigator.clipboard.writeText(document.getElementById('msg').textContent).catch(() => {}); });
 document.getElementById('copy').addEventListener('click', async e => {
   try { await navigator.clipboard.writeText(document.getElementById('msg').textContent); e.target.textContent = '已複製'; } catch (x) { e.target.textContent = '請手動選取文字'; }
   setTimeout(() => e.target.textContent = '複製內容', 2000);
