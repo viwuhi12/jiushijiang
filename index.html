@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>就是醬</title>
-<meta name="claude:search" content="短影音製作工作室「就是醬」的作品集網站，深色電影感。首頁左邊是大字「就是醬」，右邊三支直式影片錯落播放，接著是逐字亮起的自我介紹，再依服務分區放作品：短影音剪輯、拍攝一條龍、月方案、橫向滑動的 AI 短片、Threads 海巡、加價項目，點作品可播放完整影片，最後是合作流程和詢價表單。">
+<meta name="claude:search" content="短影音製作工作室「就是醬」的作品集網站，深色電影感。首頁左邊是大字「就是醬」，右邊三支商業短影音錯落播放，接著是逐字亮起的自我介紹、適合的產業（保健食品、房仲建案、診所），再依服務分區放作品：商業短影音、短影音剪輯、月方案、橫向滑動的 AI 短片、拍攝一條龍、加價項目，點作品可播放完整影片，最後是合作流程和詢價表單。">
 <meta name="description" content="就是醬 短影音製作工作室：短影音剪輯、商業短影音、拍攝＋剪輯一條龍、月方案、AI 影片生成、Threads 社群海巡。">
 <meta property="og:title" content="就是醬 短影音製作工作室">
 <meta property="og:description" content="把最好看的三秒放在最前面。剪輯、拍攝、AI 生成，從素材到成片一次完成。">
@@ -68,14 +68,24 @@ nav .snd{margin-left:auto}
 nav .snd+.cta{margin-left:0}
 
 /* statement */
-.statement{padding-top:22vh;padding-bottom:18vh}
+.statement{padding-top:12vh;padding-bottom:6vh}
 .statement p{margin:0 auto;max-width:21em;font:400 clamp(26px,3.6vw,52px)/1.5 var(--serif)}
 .statement .w{opacity:.16;transition:opacity .4s}
 .statement .w.lit{opacity:1}
-.figs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:1px solid var(--line);margin-top:16vh}
+.figs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:1px solid var(--line);margin-top:9vh}
 .figs div{padding:28px 24px 0 0}
 .figs b{display:block;font:400 clamp(40px,6vw,92px)/1 var(--lat);letter-spacing:-.03em}
 .figs span{color:var(--mute);font-size:15px}
+
+/* fit */
+.fit{padding-top:12vh}
+.fits{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:2.4vw;margin-top:5vh;max-width:1050px}
+.fitc{scroll-margin-top:90px}
+.fitc .work .v{aspect-ratio:4/5}
+.fitc h3{margin:18px 0 6px;font:900 clamp(22px,2.2vw,30px)/1.3 var(--serif)}
+.fitc p{margin:0;color:var(--mute);font-size:15px}
+.fitc .ref{display:block;margin-top:10px;font-size:13px;color:var(--mute)}
+@media(max-width:760px){.fits{grid-template-columns:minmax(0,1fr);gap:48px}.fitc .work .v{aspect-ratio:16/11}}
 
 /* reel */
 .reel{position:relative}
@@ -123,8 +133,8 @@ h2{margin:0;font:900 clamp(34px,4.6vw,64px)/1.1 var(--serif);letter-spacing:-.01
 .peek.show{opacity:1}
 .peek video{width:100%;height:100%;object-fit:cover}
 
-.intro{padding-top:18vh}
-.sv{padding-top:10vh;padding-bottom:2vh}
+.intro{padding-top:10vh}
+.sv{padding-top:8vh;padding-bottom:2vh}
 .svh{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr) auto;gap:12px 40px;align-items:baseline;padding:28px 0 32px;border-top:1px solid var(--line)}
 .svh h3{margin:0;font:900 clamp(24px,2.8vw,38px)/1.2 var(--serif)}
 .svh p{margin:0;color:var(--mute)}
@@ -238,26 +248,35 @@ footer{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;paddin
 
 <div class="lb" id="lb" hidden role="dialog" aria-label="作品播放"><button class="x" type="button">關閉</button><video controls playsinline controlslist="nodownload noplaybackrate" disablepictureinpicture></video></div>
 <nav class="pad"><a class="logo" href="#top">就是醬</a>
-  <ul><li><a href="#work">服務與作品</a></li><li><a href="#s-ai">AI 作品</a></li><li><a href="#process">流程</a></li><li><a href="#faq">常見問題</a></li><li><a href="#contact">聯絡</a></li></ul>
+  <ul><li><a href="#fit">適合產業</a></li><li><a href="#work">服務與作品</a></li><li><a href="#s-ai">AI 作品</a></li><li><a href="#process">流程</a></li><li><a href="#faq">常見問題</a></li><li><a href="#contact">聯絡</a></li></ul>
   <button class="snd" type="button" aria-pressed="false" id="snd"><i></i>聲音 關</button><a class="cta" href="#contact">詢問合作</a></nav>
 
 <header class="hero pad" id="top">
   <div>
     <p class="who">短影音製作工作室</p>
     <h1 aria-label="就是醬"><span><i>就</i></span><span><i>是</i></span><span><i>醬</i></span></h1>
-    <p class="lead">把最好看的三秒放在最前面。剪輯、拍攝、AI 生成，從素材到成片一次完成。</p>
+    <p class="lead">把最好看的三秒放在最前面。保健食品、房仲建案、品牌的短影音剪輯與拍攝，也做 AI 影片。</p>
     <div class="acts"><a class="cta" href="#work">看作品</a><a class="cta ghost" href="#contact">詢問合作</a></div>
   </div>
   <div class="reels" aria-hidden="true">
-    <figure data-par=".06"><video disablepictureinpicture muted playsinline loop autoplay preload="auto" poster="media/grandpa.jpg" src="media/grandpa.mp4"></video></figure>
-    <figure data-par="-.04"><video disablepictureinpicture muted playsinline loop autoplay preload="auto" poster="media/shiba.jpg" src="media/shiba.mp4"></video></figure>
-    <figure data-par=".1"><video disablepictureinpicture muted playsinline loop autoplay preload="auto" poster="media/angel.jpg" src="media/angel.mp4"></video></figure>
+    <figure data-par=".06"><video disablepictureinpicture muted playsinline loop autoplay preload="auto" poster="media/w/biz1.jpg" src="media/w/biz1_p.mp4"></video><figcaption>保健食品</figcaption></figure>
+    <figure data-par="-.04"><video disablepictureinpicture muted playsinline loop autoplay preload="auto" poster="media/w/biz3.jpg" src="media/w/biz3_p.mp4"></video><figcaption>建案</figcaption></figure>
+    <figure data-par=".1"><video disablepictureinpicture muted playsinline loop autoplay preload="auto" poster="media/w/biz2.jpg" src="media/w/biz2_p.mp4"></video><figcaption>代言見證</figcaption></figure>
   </div>
 </header>
 
 <section class="statement pad">
   <p id="say">我們做的事很簡單：從素材裡找出最有梗的那幾秒，排到最前面，再用字卡、音效和節奏，讓人一路看到最後。</p>
   <div class="figs"><div><b>32</b><span>則參與剪輯作品破百萬觀看</span></div><div><b>7,700萬+</b><span>參與剪輯作品累計觀看</span></div><div><b>671萬</b><span>單支最高觀看</span></div></div>
+</section>
+
+<section class="pad fit" id="fit">
+  <div class="head"><h2>適合這些產業</h2><p>點畫面看完整作品。不同產業的節奏和字卡不一樣，報價前會先看你的商品和帳號。</p></div>
+  <div class="fits">
+    <div class="fitc" id="fit-health"><button class="work" type="button" data-v data-full="media/w/biz1.mp4"><div class="v"><img src="media/w/biz1.jpg" alt=""><video disablepictureinpicture muted loop playsinline preload="none" src="media/w/biz1_p.mp4"></video></div></button><h3>保健食品、電商品牌</h3><p>網紅開箱口播、代言人分享、檔期促銷。用字卡把賣點和優惠一眼講清楚。</p><span class="ref">參考作品：保健食品網紅開箱口播</span></div>
+    <div class="fitc" id="fit-estate"><button class="work" type="button" data-v data-full="media/w/biz3.mp4"><div class="v"><img src="media/w/biz3.jpg" alt=""><video disablepictureinpicture muted loop playsinline preload="none" src="media/w/biz3_p.mp4"></video></div></button><h3>房仲、建案代銷</h3><p>生活圈介紹、交通與地圖動畫、物件導覽。把地段優勢放在前三秒。</p><span class="ref">參考作品：建案生活圈宣傳</span></div>
+    <div class="fitc" id="fit-clinic"><button class="work" type="button" data-v data-full="media/w/biz2.mp4"><div class="v"><img src="media/w/biz2.jpg" alt=""><video disablepictureinpicture muted loop playsinline preload="none" src="media/w/biz2_p.mp4"></video></div></button><h3>診所、美業</h3><p>醫師衛教、療程介紹、顧客見證。字卡和用語會配合醫療廣告規範調整。</p><span class="ref">參考作品：代言人見證（見證型影片）</span></div>
+  </div>
 </section>
 
 <section id="work">
@@ -268,9 +287,6 @@ footer{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;paddin
     <p class="sub"><span class="on-fine">滑過可預覽，點開看完整影片；打開右上角「聲音」可直接聽。</span><span class="on-touch">點畫面看完整影片（有聲）。</span></p>
     <div class="track bleed" id="g-biz" tabindex="0" aria-label="商業短影音作品，可左右捲動"></div>
     <div class="rail-nav"><button class="arw" type="button" data-dir="-1" aria-label="上一組">←</button><button class="arw" type="button" data-dir="1" aria-label="下一組">→</button><span class="hint">滑鼠停在作品上滾動、觸控板左右滑，或按住拖曳</span></div>
-    <div class="wides">
-      <button class="work wide" type="button" data-v data-full="media/w/wide1.mp4"><div class="v"><img src="media/w/wide1.jpg" alt=""><video disablepictureinpicture muted loop playsinline preload="none" src="media/w/wide1_p.mp4"></video></div><div class="tx"><span class="tag">橫式 16:9</span><h4>再見！臺南百年月台</h4><span class="r">剪輯、字卡、節奏｜0:27</span><p>鐵路地下化前，記錄臺南車站百年月台的最後身影。橫式版本適合 YouTube、官網與活動螢幕播放。</p></div></button>
-    </div>
   </article>
 
   <article class="sv pad" id="s-edit">
@@ -279,11 +295,6 @@ footer{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;paddin
     <div class="track bleed" id="g-viral" tabindex="0" aria-label="媒體剪輯實績，可左右捲動"></div>
     <div class="rail-nav"><button class="arw" type="button" data-dir="-1" aria-label="上一組">←</button><button class="arw" type="button" data-dir="1" aria-label="下一組">→</button><span class="hint">滑鼠停在作品上滾動、觸控板左右滑，或按住拖曳</span></div>
     <div class="rows" id="rows"></div>
-  </article>
-
-  <article class="sv pad" id="s-biz">
-    <header class="svh"><h3>拍攝＋剪輯一條龍</h3><p>產品開箱、使用情境、品牌形象。從企劃、拍攝到剪輯一次包辦，你不用準備任何素材。</p><b>$5,000 <small>起／支・60 秒內</small></b></header>
-    <ul class="deliv"><li><b>企劃</b>依用途規劃腳本與分鏡</li><li><b>拍攝</b>含半天內拍攝，外縣市交通另計</li><li><b>剪輯</b>節奏、字卡、配樂與音效</li><li><b>交付</b>直式 MP4，可加封面與不同尺寸</li></ul>
   </article>
 
   <article class="sv pad" id="s-plan">
@@ -300,9 +311,16 @@ footer{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;paddin
     </div>
   </section>
 
+  <article class="sv pad" id="s-biz">
+    <header class="svh"><h3>拍攝＋剪輯一條龍</h3><p>產品開箱、使用情境、品牌形象。從企劃、拍攝到剪輯一次包辦，你不用準備任何素材。</p><b>$5,000 <small>起／支・60 秒內</small></b></header>
+    <ul class="deliv"><li><b>企劃</b>依用途規劃腳本與分鏡</li><li><b>拍攝</b>含半天內拍攝，外縣市交通另計</li><li><b>剪輯</b>節奏、字卡、配樂與音效</li><li><b>交付</b>直式 MP4，可加封面與不同尺寸</li></ul>
+    <div class="wides">
+      <button class="work wide" type="button" data-v data-full="media/w/wide1.mp4"><div class="v"><img src="media/w/wide1.jpg" alt=""><video disablepictureinpicture muted loop playsinline preload="none" src="media/w/wide1_p.mp4"></video></div><div class="tx"><span class="tag">拍攝＋剪輯・橫式 16:9</span><h4>再見！臺南百年月台</h4><span class="r">拍攝、剪輯、字卡｜0:27</span><p>鐵路地下化前，記錄臺南車站百年月台的最後身影。橫式版本適合 YouTube、官網與活動螢幕播放。</p></div></button>
+    </div>
+  </article>
+
   <article class="sv pad" id="s-threads">
-    <header class="svh"><h3>Threads 社群海巡</h3><p>幫品牌在熱門討論裡自然出現，你只要確認內容。</p><b>$5,000 <small>起／月</small></b></header>
-    <ul class="deliv"><li><b>每日串文</b>依品牌語氣撰寫一則串文</li><li><b>精選留言</b>每天挑出熱門討論，寫好留言草稿</li><li><b>確認後發布</b>你確認後自行發布，或加購代發</li><li><b>每週報告</b>整理互動成效與下週話題建議</li></ul>
+    <header class="svh"><h3>其他｜Threads 社群海巡</h3><p>幫品牌寫每日串文和熱門討論的留言草稿，你確認後發布，每週附互動報告。</p><b>$5,000 <small>起／月</small></b></header>
   </article>
 
   <article class="sv pad" id="s-extra">
@@ -358,7 +376,7 @@ footer{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;paddin
   </div>
 </section>
 
-<footer class="pad"><span>就是醬 短影音製作工作室</span><span>首頁與 AI 短片畫面皆為就是醬以 AI 生成的作品｜<a href="https://line.me/R/ti/p/%40272rscvm" target="_blank" rel="noopener">LINE</a>｜<button class="reveal" type="button" data-mail>顯示 Email</button></span></footer>
+<footer class="pad"><span>就是醬 短影音製作工作室</span><span>AI 短片畫面為就是醬以 AI 生成的作品｜<a href="https://line.me/R/ti/p/%40272rscvm" target="_blank" rel="noopener">LINE</a>｜<button class="reveal" type="button" data-mail>顯示 Email</button></span></footer>
 
 <script>
 {
